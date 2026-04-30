@@ -7,7 +7,7 @@
 <p align="center"><strong>Build around content, not breakpoints.</strong></p>
 
 <p align="center">
-  <a href="https://overflow-guard.vercel.app/"><strong>Visit the website</strong></a>
+  <a href="https://overflowguard.dev/"><strong>Visit the website</strong></a>
 </p>
 
 <p align="center">
@@ -60,13 +60,13 @@ yarn add overflow-guard-react
 ### Quick start
 
 ```tsx
-import { OverflowGuard } from "overflow-guard-react";
+import { OverflowGuard } from 'overflow-guard-react'
 
 export function AdaptiveToolbar() {
   return (
     <OverflowGuard>
       {(isOverflowing) => (
-        <div className={isOverflowing ? "toolbar toolbar--compact" : "toolbar"}>
+        <div className={isOverflowing ? 'toolbar toolbar--compact' : 'toolbar'}>
           {isOverflowing ? (
             <>
               <button aria-label="Search">S</button>
@@ -83,7 +83,7 @@ export function AdaptiveToolbar() {
         </div>
       )}
     </OverflowGuard>
-  );
+  )
 }
 ```
 

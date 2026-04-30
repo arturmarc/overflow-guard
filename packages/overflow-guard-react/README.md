@@ -9,7 +9,7 @@
 `overflow-guard-react` helps React UI adapt when content stops fitting, instead of relying on viewport breakpoints, container breakpoints, or magic numbers.
 
 Repository: <https://github.com/arturmarc/overflow-guard>
-Website: <https://overflow-guard.vercel.app/>
+Website: <https://overflowguard.dev/>
 
 Wrap a piece of UI in `<OverflowGuard>`, and it tells you when content no longer fits the available space. You can then switch to a compact layout, collapse actions to icons, swap a full nav for a menu, or reveal a "Read more" affordance.
 
@@ -148,7 +148,9 @@ export function ProjectActions() {
       {(isOverflowing, overflowAxis) => (
         <section className="flex flex-col gap-3">
           <div className="text-sm text-slate-500">overflow: {overflowAxis}</div>
-          <div className={isOverflowing ? 'flex flex-wrap gap-2' : 'flex gap-2'}>
+          <div
+            className={isOverflowing ? 'flex flex-wrap gap-2' : 'flex gap-2'}
+          >
             <div className="min-w-max rounded-xl border px-3 py-2">
               Sprint planning
             </div>
@@ -170,10 +172,7 @@ Use `useOverflowGuard()` when nested children need access to the overflow state 
 The hook only returns the boolean state. If you need axis details, keep using the render prop at the boundary.
 
 ```tsx
-import {
-  OverflowGuard,
-  useOverflowGuard,
-} from 'overflow-guard-react'
+import { OverflowGuard, useOverflowGuard } from 'overflow-guard-react'
 
 function ToolbarSummary() {
   const isOverflowing = useOverflowGuard()
@@ -240,7 +239,9 @@ export function ReadMoreCard() {
             <div className="mb-3">
               <h2 className="font-semibold">Release notes draft</h2>
             </div>
-            <p className={showReadMore ? 'max-h-24 overflow-hidden' : undefined}>
+            <p
+              className={showReadMore ? 'max-h-24 overflow-hidden' : undefined}
+            >
               OverflowGuard can reveal a call to action when the content exceeds
               the available height instead of letting the card blow up the
               surrounding layout.
@@ -269,21 +270,21 @@ export function ReadMoreCard() {
 
 These props are available in both modes.
 
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `children` | `ReactNode` or `(isOverflowing, overflowAxis) => ReactNode` | - | Regular children in fallback mode, or a render function in render-prop mode. |
-| `className` | `string` | - | Applied to the inner measured and visible content box. |
-| `style` | `CSSProperties` | - | Applied to the inner measured and visible content box. |
-| `containerClassName` | `string` | - | Applied to the outer wrapper that hosts the measurement and visible layers. |
-| `containerStyle` | `CSSProperties` | - | Applied to the outer wrapper. The component also sets `display: grid` and `position: relative`. |
-| `throttleTime` | `number` | `0` | Debounce-like delay, in milliseconds, before re-running overflow checks after resize observer updates. |
-| `...divProps` | `HTMLAttributes<HTMLDivElement>` | - | Standard div props such as `id`, `role`, `data-*`, and `aria-*`. These are forwarded to the inner content box. |
+| Prop                 | Type                                                        | Default | Description                                                                                                    |
+| -------------------- | ----------------------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------- |
+| `children`           | `ReactNode` or `(isOverflowing, overflowAxis) => ReactNode` | -       | Regular children in fallback mode, or a render function in render-prop mode.                                   |
+| `className`          | `string`                                                    | -       | Applied to the inner measured and visible content box.                                                         |
+| `style`              | `CSSProperties`                                             | -       | Applied to the inner measured and visible content box.                                                         |
+| `containerClassName` | `string`                                                    | -       | Applied to the outer wrapper that hosts the measurement and visible layers.                                    |
+| `containerStyle`     | `CSSProperties`                                             | -       | Applied to the outer wrapper. The component also sets `display: grid` and `position: relative`.                |
+| `throttleTime`       | `number`                                                    | `0`     | Debounce-like delay, in milliseconds, before re-running overflow checks after resize observer updates.         |
+| `...divProps`        | `HTMLAttributes<HTMLDivElement>`                            | -       | Standard div props such as `id`, `role`, `data-*`, and `aria-*`. These are forwarded to the inner content box. |
 
 ### Fallback mode props
 
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `fallback` | `ReactNode` | required | Rendered when overflow matches `fallbackOn`. |
+| Prop         | Type                                   | Default  | Description                                                                                   |
+| ------------ | -------------------------------------- | -------- | --------------------------------------------------------------------------------------------- |
+| `fallback`   | `ReactNode`                            | required | Rendered when overflow matches `fallbackOn`.                                                  |
 | `fallbackOn` | `'horizontal' \| 'vertical' \| 'both'` | `'both'` | Controls which overflow axis activates the fallback. `'both'` means any overflow triggers it. |
 
 Example:
@@ -297,15 +298,15 @@ Example:
 ### Render prop signature
 
 ```ts
-(isOverflowing: boolean, overflowAxis: OverflowAxis) => ReactNode
+;(isOverflowing: boolean, overflowAxis: OverflowAxis) => ReactNode
 ```
 
 Parameters:
 
-| Parameter | Type | Description |
-| --- | --- | --- |
-| `isOverflowing` | `boolean` | `true` when content overflows on any axis. |
-| `overflowAxis` | `'none' \| 'horizontal' \| 'vertical' \| 'both'` | The measured overflow direction. |
+| Parameter       | Type                                             | Description                                |
+| --------------- | ------------------------------------------------ | ------------------------------------------ |
+| `isOverflowing` | `boolean`                                        | `true` when content overflows on any axis. |
+| `overflowAxis`  | `'none' \| 'horizontal' \| 'vertical' \| 'both'` | The measured overflow direction.           |
 
 Example:
 

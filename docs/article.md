@@ -24,9 +24,9 @@ And you can stop here and call it a day, I guess 🤷‍♂️. But we can make 
 It does exactly what it says on the tin 🏷️: it detects overflow and lets you swap in alternative styles or content.
 It has two flavors:
 
-- **[Pure HTML version 💎](https://overflow-guard.vercel.app/html)**:
+- **[Pure HTML version 💎](https://overflowguard.dev/html)**:
   a custom element, useful when doing vanilla HTML or using frameworks like Astro. See [the same example built with it](https://codepen.io/arturmarc/pen/gbwdBgG) (notice no JS anymore 😉)
-- **[React component](https://overflow-guard.vercel.app/react)**:
+- **[React component](https://overflowguard.dev/react)**:
   makes it trivial to adopt this kind of responsiveness, as you can see in the [adjusted React example](https://stackblitz.com/edit/responive-navbar-react-overflow-guard?file=src%2FResponsiveNav.tsx)
 
 Navbars are just the most common example. Other use cases you might easily find:
@@ -51,7 +51,7 @@ It's doable in [raw HTML](https://codepen.io/arturmarc/pen/bNwXJXY) too, if you'
 
 ### Give it a go 🏃
 
-Once you have **[OverflowGuard](https://overflow-guard.vercel.app/)** in your toolbag, I am sure it will unlock some cool tricks 🪄 you never thought could be so easy to implement. Also mention it to your designers 🎨. They often work in fixed breakpoints 🙄, but with this capability they can lean into more fluid and content-driven design.
+Once you have **[OverflowGuard](https://overflowguard.dev/)** in your toolbag, I am sure it will unlock some cool tricks 🪄 you never thought could be so easy to implement. Also mention it to your designers 🎨. They often work in fixed breakpoints 🙄, but with this capability they can lean into more fluid and content-driven design.
 
 ### Ways to get started
 

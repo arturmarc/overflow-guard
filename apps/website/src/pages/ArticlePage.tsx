@@ -189,7 +189,7 @@ export default function ArticlePage() {
             <ul className="flex list-disc flex-col gap-4 pl-6">
               <li>
                 <strong className="font-semibold text-foreground">
-                  <ExternalLink href="https://overflow-guard.vercel.app/html">
+                  <ExternalLink href="https://overflowguard.dev/html">
                     Pure HTML version 💎
                   </ExternalLink>
                 </strong>
@@ -202,7 +202,7 @@ export default function ArticlePage() {
               </li>
               <li>
                 <strong className="font-semibold text-foreground">
-                  <ExternalLink href="https://overflow-guard.vercel.app/react">
+                  <ExternalLink href="https://overflowguard.dev/react">
                     React component
                   </ExternalLink>
                 </strong>
@@ -302,7 +302,7 @@ export default function ArticlePage() {
             <p>
               Once you have{' '}
               <strong className="font-semibold text-foreground">
-                <ExternalLink href="https://overflow-guard.vercel.app/">
+                <ExternalLink href="https://overflowguard.dev/">
                   OverflowGuard
                 </ExternalLink>
               </strong>{' '}
