@@ -229,4 +229,20 @@ describe('OverflowGuardElement', () => {
     expect(element.getAttribute('overflow-axis')).toBe('vertical')
     expect(element.hasAttribute('overflowing')).toBe(true)
   })
+
+  it('applies host padding to the hidden measurement layer', () => {
+    const element = createElement(`
+      <overflow-guard style="padding: 24px;">
+        <div>primary</div>
+      </overflow-guard>
+    `)
+    const shadowStyle = element.shadowRoot?.querySelector('style')
+
+    if (!shadowStyle) {
+      throw new Error('Shadow style not found')
+    }
+
+    expect(shadowStyle.textContent).toContain('box-sizing: border-box')
+    expect(shadowStyle.textContent).toContain('padding: inherit')
+  })
 })

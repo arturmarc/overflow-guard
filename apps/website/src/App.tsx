@@ -4,11 +4,19 @@ import DevPage from './pages/DevPage'
 import HtmlPage from './pages/HtmlPage'
 import ArticlePage from './pages/ArticlePage'
 import ReactPage from './pages/ReactPage'
+import ReactPaddingDevPage from './pages/ReactPaddingDevPage'
 
 const articleTitle = 'OverflowGuard — Build around content, not breakpoints'
 const articlePath = '/responsive-toolbars-and-navbars-done-right'
 
 function getRoute(pathname: string) {
+  if (pathname.startsWith('/dev-react-padding')) {
+    return {
+      title: 'OverflowGuard React Padding Repro',
+      page: <ReactPaddingDevPage />,
+    }
+  }
+
   if (pathname.startsWith('/dev')) {
     return {
       title: 'OverflowGuard',

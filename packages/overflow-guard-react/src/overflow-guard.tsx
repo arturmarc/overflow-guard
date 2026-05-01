@@ -92,9 +92,9 @@ export function OverflowGuard(props: OverflowGuardProps) {
     }
 
     const horizontalOverflow =
-      measurementBox.scrollWidth > measurementBox.clientWidth + 1
+      measurementBox.scrollWidth > measurementBox.clientWidth
     const verticalOverflow =
-      measurementBox.scrollHeight > measurementBox.clientHeight + 1
+      measurementBox.scrollHeight > measurementBox.clientHeight
 
     setMeasuredOverflowAxis((currentAxis) => {
       const nextAxis =
@@ -219,7 +219,9 @@ export function OverflowGuard(props: OverflowGuardProps) {
         style={{
           position: 'absolute',
           inset: 0,
+          boxSizing: 'border-box',
           overflow: 'auto',
+          padding: 'inherit',
           pointerEvents: 'none',
           visibility: 'hidden',
           zIndex: -1,

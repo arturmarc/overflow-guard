@@ -125,6 +125,27 @@ describe('OverflowGuard component', () => {
     expect(queryByText('compact')).not.toBeInTheDocument()
   })
 
+  it('applies container padding to the hidden measurement layer', () => {
+    render(
+      <OverflowGuard
+        containerStyle={{ paddingLeft: 30, paddingRight: 30 }}
+        fallback={<div>compact</div>}
+        fallbackOn="horizontal"
+      >
+        <div>primary</div>
+      </OverflowGuard>,
+    )
+
+    const measurementLayer = document.querySelector<HTMLElement>(
+      '[data-overflow-guard="hidden-measurement-layer"]',
+    )
+
+    expect(measurementLayer).toHaveStyle({
+      boxSizing: 'border-box',
+      padding: 'inherit',
+    })
+  })
+
   it('passes the runtime overflow axis into the render prop', () => {
     const { getByText } = render(
       <OverflowGuard>

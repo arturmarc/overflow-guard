@@ -1,290 +1,178 @@
-import { HtmlExampleRender } from '@/examples/html-registry/common/render'
+import {
+  bindStatus,
+  HtmlExampleRender,
+} from '@/examples/html-registry/common/render'
 import type { HtmlExampleDefinition } from '@/examples/html-registry/common/types'
 
-const greedyNavExample = {
-  id: 'greedy-nav',
-  title: 'Greedy nav',
-  description:
-    'Nested custom elements progressively move links into a More menu.',
-  heightClass: 'min-h-[14rem]',
+const containerBoxExample = {
+  id: 'container-box-repro',
+  title: 'Container box repro',
+  description: 'Checks whether host padding shifts HTML measurement.',
+  heightClass: 'min-h-[22rem]',
   markup: String.raw`<style>
-  .dev-greedy-demo {
+  .dev-frame {
+    position: relative;
+    width: 42rem;
+    max-width: 100%;
+    min-width: 16rem;
+    min-height: 22rem;
+    overflow: hidden;
+    resize: both;
+    border: 2px solid rgb(148 163 184);
+    border-radius: 1rem;
+    background: rgb(15 23 42);
+    padding: 1.25rem;
+    box-shadow: 0 18px 50px rgb(0 0 0 / 0.28);
+  }
+
+  .dev-guard {
+    height: 100%;
+    min-height: 18rem;
+    border: 2px solid rgb(226 232 240);
+    border-radius: 0.875rem;
+    background: rgb(30 41 59);
+    padding: 2.5rem;
+  }
+
+  .dev-case {
+    position: relative;
     display: flex;
-    min-height: 100%;
     min-width: 0;
+    height: 100%;
     flex-direction: column;
-    gap: 1rem;
+    justify-content: space-between;
+    gap: 1.25rem;
   }
 
-  .dev-greedy-copy {
+  .dev-boundary {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border: 2px dashed rgb(244 63 94);
+    border-radius: 0.5rem;
+  }
+
+  .dev-content {
+    position: relative;
     display: flex;
     flex-direction: column;
-    gap: 0.35rem;
+    gap: 0.75rem;
   }
 
-  .dev-greedy-eyebrow,
-  .dev-greedy-hint {
-    margin: 0;
-    color: hsl(var(--muted-foreground));
-    font-size: 0.82rem;
-    line-height: 1.45;
-  }
-
-  .dev-greedy-eyebrow {
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-
-  .dev-greedy-step > .dev-greedy-fallback {
-    display: none;
-  }
-
-  .dev-greedy-step.is-overflowing > .dev-greedy-primary {
-    display: none;
-  }
-
-  .dev-greedy-step.is-overflowing > .dev-greedy-fallback {
-    display: block;
-  }
-
-  .dev-greedy-nav {
+  .dev-row-header {
     display: flex;
-    min-width: max-content;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 1rem;
-    border: 1px solid hsl(var(--border));
-    border-radius: 1rem;
-    background: hsl(var(--card));
-    padding: 0.625rem;
-    box-shadow: 0 16px 40px hsl(var(--foreground) / 0.08);
+    gap: 0.75rem;
   }
 
-  .dev-greedy-brand {
-    display: flex;
-    flex-shrink: 0;
-    align-items: center;
-    gap: 0.55rem;
+  .dev-title {
+    margin: 0;
     color: hsl(var(--foreground));
-    font-size: 0.95rem;
-    font-weight: 800;
-    text-decoration: none;
-    white-space: nowrap;
-  }
-
-  .dev-greedy-brand-mark {
-    display: grid;
-    width: 2.125rem;
-    height: 2.125rem;
-    place-items: center;
-    border-radius: 0.625rem;
-    background: hsl(var(--primary));
-    color: hsl(var(--primary-foreground));
-  }
-
-  .dev-greedy-links {
-    display: flex;
-    flex-shrink: 0;
-    align-items: center;
-    gap: 0.375rem;
-  }
-
-  .dev-greedy-links > a,
-  .dev-greedy-more button,
-  .dev-greedy-more-menu a {
-    color: hsl(var(--muted-foreground));
-    font: inherit;
     font-size: 0.875rem;
-    text-decoration: none;
-    white-space: nowrap;
+    font-weight: 700;
+    line-height: 1.4;
   }
 
-  .dev-greedy-links > a,
-  .dev-greedy-more button {
+  .dev-code {
+    margin: 0;
+    color: hsl(var(--muted-foreground));
+    font-size: 0.75rem;
+    line-height: 1.4;
+  }
+
+  .dev-pill {
     display: inline-flex;
-    height: 2.25rem;
     align-items: center;
-    border: 0;
-    border-radius: 0.625rem;
-    background: transparent;
-    padding: 0 0.75rem;
-    cursor: pointer;
+    white-space: nowrap;
+    border: 1px solid rgb(148 163 184);
+    border-radius: 999px;
+    background: rgb(15 23 42);
+    padding: 0.25rem 0.5rem;
+    color: rgb(226 232 240);
+    font-size: 0.75rem;
+    font-weight: 600;
   }
 
-  .dev-greedy-links > a:hover,
-  .dev-greedy-more button:hover {
-    background: hsl(var(--muted));
-    color: hsl(var(--foreground));
+  .dev-pill.html-demo-pill-primary {
+    border-color: hsl(var(--destructive) / 0.3);
+    background: hsl(var(--destructive) / 0.1);
+    color: hsl(var(--destructive));
   }
 
-  .dev-greedy-more {
-    position: relative;
-  }
-
-  .dev-greedy-more-menu {
-    position: absolute;
-    top: calc(100% + 0.5rem);
-    right: 0;
-    z-index: 10;
-    display: none;
-    min-width: 9.5rem;
-    flex-direction: column;
-    gap: 0.125rem;
-    border: 1px solid hsl(var(--border));
-    border-radius: 0.75rem;
-    background: hsl(var(--card));
-    padding: 0.375rem;
-    box-shadow: 0 18px 45px hsl(var(--foreground) / 0.12);
-  }
-
-  .dev-greedy-more:hover .dev-greedy-more-menu,
-  .dev-greedy-more:focus-within .dev-greedy-more-menu {
-    display: flex;
-  }
-
-  .dev-greedy-more-menu a {
-    display: block;
+  .dev-fixed-row {
+    width: 28rem;
+    max-width: none;
+    border: 2px solid rgb(56 189 248);
     border-radius: 0.5rem;
-    padding: 0.55rem 0.625rem;
+    background: rgb(8 47 73);
+    padding: 0.75rem 1rem;
+    color: rgb(186 230 253);
+    font-size: 0.875rem;
+    font-weight: 600;
+    box-shadow: 0 10px 28px hsl(var(--foreground) / 0.08);
   }
 
-  .dev-greedy-more-menu a:hover {
-    background: hsl(var(--muted));
-    color: hsl(var(--foreground));
+  .dev-notes {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    color: hsl(var(--muted-foreground));
+    font-size: 0.75rem;
+    line-height: 1.5;
   }
 </style>
 
-<section class="dev-greedy-demo">
-  <div class="dev-greedy-copy">
-    <p class="dev-greedy-eyebrow">overflow-guard-html</p>
-    <p class="dev-greedy-hint">Drag the bottom-right edge of this frame to resize the demo.</p>
-  </div>
+<div class="dev-frame">
+  <overflow-guard class="dev-guard" check-only="horizontal">
+    <div class="dev-case">
+      <div class="dev-boundary"></div>
 
-  <overflow-guard fallback-class="is-overflowing">
-    <div class="dev-greedy-step">
-      <nav class="dev-greedy-nav dev-greedy-primary" aria-label="Primary navigation">
-        <a class="dev-greedy-brand" href="#">
-          <span class="dev-greedy-brand-mark">◇</span>
-          Guardboard
-        </a>
-
-        <div class="dev-greedy-links">
-          <a href="#">Docs</a>
-          <a href="#">Examples</a>
-          <a href="#">Recipes</a>
-          <a href="#">Pricing</a>
-        </div>
-      </nav>
-
-      <div class="dev-greedy-fallback">
-        <overflow-guard fallback-class="is-overflowing">
-          <div class="dev-greedy-step">
-            <nav class="dev-greedy-nav dev-greedy-primary" aria-label="Primary navigation">
-              <a class="dev-greedy-brand" href="#">
-                <span class="dev-greedy-brand-mark">◇</span>
-                Guardboard
-              </a>
-
-              <div class="dev-greedy-links">
-                <a href="#">Docs</a>
-                <a href="#">Examples</a>
-                <a href="#">Recipes</a>
-
-                <div class="dev-greedy-more">
-                  <button type="button">More ▾</button>
-                  <div class="dev-greedy-more-menu">
-                    <a href="#">Pricing</a>
-                  </div>
-                </div>
-              </div>
-            </nav>
-
-            <div class="dev-greedy-fallback">
-              <overflow-guard fallback-class="is-overflowing">
-                <div class="dev-greedy-step">
-                  <nav class="dev-greedy-nav dev-greedy-primary" aria-label="Primary navigation">
-                    <a class="dev-greedy-brand" href="#">
-                      <span class="dev-greedy-brand-mark">◇</span>
-                      Guardboard
-                    </a>
-
-                    <div class="dev-greedy-links">
-                      <a href="#">Docs</a>
-                      <a href="#">Examples</a>
-
-                      <div class="dev-greedy-more">
-                        <button type="button">More ▾</button>
-                        <div class="dev-greedy-more-menu">
-                          <a href="#">Recipes</a>
-                          <a href="#">Pricing</a>
-                        </div>
-                      </div>
-                    </div>
-                  </nav>
-
-                  <div class="dev-greedy-fallback">
-                    <overflow-guard fallback-class="is-overflowing">
-                      <div class="dev-greedy-step">
-                        <nav class="dev-greedy-nav dev-greedy-primary" aria-label="Primary navigation">
-                          <a class="dev-greedy-brand" href="#">
-                            <span class="dev-greedy-brand-mark">◇</span>
-                            Guardboard
-                          </a>
-
-                          <div class="dev-greedy-links">
-                            <a href="#">Docs</a>
-
-                            <div class="dev-greedy-more">
-                              <button type="button">More ▾</button>
-                              <div class="dev-greedy-more-menu">
-                                <a href="#">Examples</a>
-                                <a href="#">Recipes</a>
-                                <a href="#">Pricing</a>
-                              </div>
-                            </div>
-                          </div>
-                        </nav>
-
-                        <nav class="dev-greedy-nav dev-greedy-fallback" aria-label="Primary navigation">
-                          <a class="dev-greedy-brand" href="#">
-                            <span class="dev-greedy-brand-mark">◇</span>
-                            Guardboard
-                          </a>
-
-                          <div class="dev-greedy-links">
-                            <div class="dev-greedy-more">
-                              <button type="button">More ▾</button>
-                              <div class="dev-greedy-more-menu">
-                                <a href="#">Docs</a>
-                                <a href="#">Examples</a>
-                                <a href="#">Recipes</a>
-                                <a href="#">Pricing</a>
-                              </div>
-                            </div>
-                          </div>
-                        </nav>
-                      </div>
-                    </overflow-guard>
-                  </div>
-                </div>
-              </overflow-guard>
-            </div>
+      <div class="dev-content">
+        <div class="dev-row-header">
+          <div>
+            <p class="dev-title">Padding case</p>
+            <p class="dev-code">overflow-guard padding: 2.5rem</p>
           </div>
-        </overflow-guard>
+          <span class="dev-pill" data-demo-status>fits</span>
+        </div>
+
+        <div class="dev-fixed-row">Child row width: 28rem</div>
+      </div>
+
+      <div class="dev-notes">
+        <div>This is the bug case if host padding is ignored by measurement.</div>
+        <div>Expected: status flips when the row crosses the dashed content box.</div>
       </div>
     </div>
   </overflow-guard>
-</section>`,
+</div>`,
+  setup: (container) => {
+    const cleanup = bindStatus(container, '.dev-guard')
+
+    return () => {
+      cleanup()
+    }
+  },
 } satisfies HtmlExampleDefinition
 
 export default function DevPage() {
   return (
     <div className="min-h-screen">
-      <main className="mx-auto flex max-w-4xl flex-col px-6 pt-6 pb-10 md:px-10">
-        <div className="demo-preview relative min-h-[14rem] w-[44rem] max-w-full min-w-[14rem] resize overflow-hidden rounded-2xl border border-border bg-card/60 p-6">
-          <HtmlExampleRender example={greedyNavExample} />
+      <main className="mx-auto flex max-w-5xl flex-col gap-6 px-6 pt-6 pb-10 md:px-10">
+        <div className="flex flex-col gap-2">
+          <h1 className="font-display text-2xl font-semibold tracking-tight">
+            HTML container box measurement repro
+          </h1>
+          <p className="max-w-2xl text-sm leading-6 text-muted-foreground">
+            Resize the frame. The dashed rectangle marks the visible content
+            box that should determine when the fixed width row overflows.
+          </p>
         </div>
+
+        <HtmlExampleRender example={containerBoxExample} />
       </main>
     </div>
   )

@@ -51,7 +51,9 @@ export class OverflowGuardElement extends HTMLElement {
         .hidden-measurement-layer {
           position: absolute;
           inset: 0;
+          box-sizing: border-box;
           overflow: auto;
+          padding: inherit;
           pointer-events: none;
           visibility: hidden;
           z-index: -1;
@@ -389,10 +391,10 @@ export class OverflowGuardElement extends HTMLElement {
 
     const horizontalOverflow =
       this.measurementBoxElement.scrollWidth >
-      this.measurementBoxElement.clientWidth + 1;
+      this.measurementBoxElement.clientWidth;
     const verticalOverflow =
       this.measurementBoxElement.scrollHeight >
-      this.measurementBoxElement.clientHeight + 1;
+      this.measurementBoxElement.clientHeight;
 
     if (horizontalOverflow && verticalOverflow) {
       return "both";
