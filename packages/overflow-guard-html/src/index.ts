@@ -1,6 +1,6 @@
-import { OverflowGuardElement } from './overflow-guard'
+import { OverflowGuardElement } from './overflow-guard.js'
 
-export { OverflowGuardElement } from './overflow-guard'
+export { OverflowGuardElement } from './overflow-guard.js'
 
 export function defineOverflowGuard(tagName = 'overflow-guard') {
   if (!customElements.get(tagName)) {
